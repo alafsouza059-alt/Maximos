@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claro - Planos de Fibra, Celular e Conectividade</title>
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --claro-red: #da291c;
+            --claro-red-dark: #b51e12;
+            --claro-dark: #111111;
+            --claro-gray: #f7f7f7;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--claro-gray);
+            color: #333333;
+            line-height: 1.6;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background-color: var(--claro-dark);
+            color: var(--white);
+            padding: 8px 5%;
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-bar span {
+            color: #ff6b6b;
+            font-weight: 600;
+        }
+
+        /* Header / Navbar */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--claro-red);
+            text-decoration: none;
+            letter-spacing: -1px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--claro-dark);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--claro-red);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--claro-dark) 0%, #1f1f1f 100%);
+            color: var(--white);
+            padding: 80px 5%;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .hero h1 span {
+            color: var(--claro-red);
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            max-width: 650px;
+            margin: 0 auto 30px auto;
+            color: #dddddd;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--claro-red);
+            color: var(--white);
+            padding: 15px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.05rem;
+            box-shadow: 0 4px 20px rgba(218, 41, 28, 0.5);
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .btn:hover {
+            background-color: var(--claro-red-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Container Principal */
+        .container {
+            max-width: 1100px;
+            margin: -40px auto 40px auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Cards de Planos */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 35px 30px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+            border-top: 5px solid var(--claro-red);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card i {
+            font-size: 2.5rem;
+            color: var(--claro-red);
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--claro-dark);
+            font-weight: 700;
+        }
+
+        .card p {
+            color: #666666;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+
+        .card .btn-card {
+            display: inline-block;
+            background-color: var(--claro-dark);
+            color: var(--white);
+            padding: 11px 22px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .card .btn-card:hover {
+            background-color: var(--claro-red);
+        }
+
+        /* Seção Sobre / Quem Somos */
+        .about-section {
+            background: var(--white);
+            padding: 60px 40px;
+            margin-top: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        }
+
+        .about-section h2 {
+            font-size: 2rem;
+            color: var(--claro-dark);
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .about-section p {
+            color: #555555;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        /* Botão Flutuante do WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 32px;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        /* Footer Completo */
+        footer {
+            background-color: var(--claro-dark);
+            color: #aaaaaa;
+            padding: 50px 20px 30px 20px;
+            margin-top: 60px;
+            font-size: 0.85rem;
+        }
+
+        .footer-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+            text-align: left;
+        }
+
+        .footer-col h4 {
+            color: var(--white);
+            font-size: 1rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+            border-bottom: 2px solid var(--claro-red);
+            display: inline-block;
+            padding-bottom: 4px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-col ul li a {
+            color: #aaaaaa;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--claro-red);
+        }
+
+        .footer-col p {
+            margin-bottom: 10px;
+        }
+
+        .footer-bottom {
+            max-width: 1100px;
+            margin: 0 auto;
+            border-top: 1px solid #333333;
+            padding-top: 25px;
+            text-align: center;
+        }
+
+        .footer-bottom span {
+            color: var(--claro-red);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div>Atendimento Autorizado</div>
+        <div><span>Saiba mais sobre os planos</span></div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <a href="#" class="logo">Claro</a>
+        <ul class="nav-links">
+            <li><a href="#">Início</a></li>
+            <li><a href="#">Planos</a></li>
+            <li><a href="https://wa.me/5511930030762?text=Olá,%20gostaria%20de%20saber%20mais%20sobre%20os%20planos%20da%20Claro" target="_blank" style="color: var(--claro-red); font-weight: 700;">Atendimento</a></li>
+        </ul>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Conecte-se com a Velocidade da <span>Claro</span></h1>
+        <p>Internet fibra de alta performance, planos móveis completos e combos com entretenimento para você e sua família.</p>
+        <a href="https://wa.me/5511930030762?text=Olá,%20quero%20contratar%20ou%20saber%20mais%20sobre%20as%20ofertas%20da%20Claro" class="btn" target="_blank">
+            <i class="fa-brands fa-whatsapp"></i> Falar com Especialista
+        </a>
+    </section>
+
+    <!-- Container com os Cards -->
+    <div class="container">
+        <div class="grid">
+            <div class="card">
+                <i class="fa-solid fa-wifi"></i>
+                <h3>Claro Fibra</h3>
+                <p>Internet ultra-rápida com Wi-Fi potente em toda a casa para jogar, estudar e trabalhar sem quedas.</p>
+                <a href="https://wa.me/5511930030762?text=Olá,%20quero%20saber%20sobre%20o%20Claro%20Fibra" class="btn-card" target="_blank">Consultar Ofertas</a>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-mobile-screen-button"></i>
+                <h3>Claro Pós / Controle</h3>
+                <p>Redes sociais ilimitadas, ligações ilimitadas para qualquer operadora e muita internet móvel.</p>
+                <a href="https://wa.me/5511930030762?text=Olá,%20quero%20saber%20sobre%20Planos%20Móveis" class="btn-card" target="_blank">Ver Planos Móveis</a>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-tv"></i>
+                <h3>Combo Multi</h3>
+                <p>Junte sua internet residencial com celular e TV em uma única fatura com condições especiais e descontos.</p>
+                <a href="https://wa.me/5511930030762?text=Olá,%20quero%20saber%20sobre%20o%20Combo%20Multi" class="btn-card" target="_blank">Montar Combo</a>
+            </div>
+        </div>
+
+        <!-- Seção Quem Somos / História -->
+        <div class="about-section">
+            <h2>Quem Somos</h2>
+            <p>A <strong>Claro</strong> é líder em inovação e nos serviços de telecomunicações no Brasil, comprometida em aproximar pessoas e conectar o país por meio de uma infraestrutura robusta de alta tecnologia. Oferecemos soluções completas que integram banda larga de altíssima velocidade, telefonia móvel avançada e entretenimento de ponta.</p>
+            <p>Nossa história é marcada pela constante evolução para atender às necessidades do consumidor moderno, garantindo estabilidade, segurança e um atendimento ágil e especializado. Acreditamos que a tecnologia deve simplificar a vida, proporcionando experiências únicas de conexão e interatividade em todos os momentos.</p>
+        </div>
+    </div>
+
+    <!-- Botão Flutuante do WhatsApp -->
+    <a href="https://wa.me/5511930030762?text=Olá,%20vim%20pelo%20site%20e%20quero%20atendimento" class="whatsapp-float" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Footer Completo -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>Sobre a Marca</h4>
+                <p>Soluções em conectividade, banda larga e planos móveis para você estar sempre online com alta qualidade.</p>
+                <p><strong>CNPJ:</strong> 40.432.544/0001-47</p>
+            </div>
+            <div class="footer-col">
+                <h4>Links Úteis</h4>
+                <ul>
+                    <li><a href="#">Planos Residenciais</a></li>
+                    <li><a href="#">Cobertura Nacional</a></li>
+                    <li><a href="#">Suporte ao Cliente</a></li>
+                    <li><a href="#">Central de Ajuda</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal & Políticas</h4>
+                <ul>
+                    <li><a href="#">Política de Privacidade</a></li>
+                    <li><a href="#">Termos de Uso</a></li>
+                    <li><a href="#">Direitos do Consumidor</a></li>
+                    <li><a href="#">Regulamentações ANATEL</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contato Direto</h4>
+                <p>Atendimento Comercial:</p>
+                <p><span>(11) 93003-0762</span></p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Projeto Educacional e Institucional. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
